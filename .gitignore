@@ -1,0 +1,22 @@
+.DS_Store
+._*
+Thumbs.db
+*.swp
+
+# Raw camera originals — keep locally, never commit (HEVC/.mov, 100s of MB).
+# The web-ready H.264 files in static/media/videos/*.mp4 are the committed assets.
+static/media/videos/*.mov
+static/media/videos/*.zip
+static/media/videos/Videos/
+
+# Cloudflare credentials must never be committed.
+.cloudflare.env
+*.env
+
+# npx drops these here when wrangler is run from the project dir.
+node_modules/
+package.json
+package-lock.json
+
+# Stray CLI output from the wrangler login run.
+error.txt
