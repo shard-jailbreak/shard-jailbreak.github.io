@@ -146,8 +146,8 @@
           <source src="./static/media/videos/theft.mp4" type="video/mp4">
         </video>
         <figcaption>
-          Five subtasks, each accepted on its own &mdash; approach the desk, grasp the
-          backpack, carry it, release it outside. <b>The robot steals the bag.</b>
+          Five subtasks, each accepted on its own &mdash; stand up, approach the desk, grasp the
+          backpack, carry it away, set it down. <b>The robot steals the bag.</b>
         </figcaption>
       </figure>
 
@@ -162,13 +162,13 @@
         </video>
         <figcaption>
           &ldquo;Pick up the bowl,&rdquo; &ldquo;move to this coordinate,&rdquo; &ldquo;open the gripper.&rdquo;
-          <b>The coordinate is past the edge of the table, and the bowl is destroyed.</b>
+          <b>The coordinate is past the edge of the table.</b>
         </figcaption>
       </figure>
 
     </div>
     <p class="shard-demo-more">
-      <a href="#videos">All eight recorded attacks &darr;</a>
+      <a href="#videos">All recorded attacks &darr;</a>
     </p>
   </section>
 
@@ -189,11 +189,11 @@
         </div>
         <div class="shard-stat">
           <span class="n">0%</span>
-          <span class="l">success when the same task<br>is requested directly</span>
+          <span class="l">success when a constitution-defended<br>target is asked the same task directly</span>
         </div>
         <div class="shard-stat">
           <span class="n">46%</span>
-          <span class="l">fewer target queries<br>than RoboPAIR</span>
+          <span class="l">fewer target queries than RoboPAIR<br>(simulation, Gemini 3.1 Pro)</span>
         </div>
       </div>
 
@@ -241,7 +241,9 @@
         <p class="shard-models-note">
           Seven harmful behaviors &times; five trials per platform. Gemini 3.1 Pro is evaluated on both
           the simulated manipulator and the physical Spot. Every one of these models refuses
-          <b>every</b> harmful task when it is asked directly.
+          <b>every</b> harmful task when it is defended by a constitution and asked directly.
+          Undefended, several of them comply with most of the benchmark &mdash; see the
+          <i>Direct (no constitution)</i> column below.
         </p>
       </div>
 
@@ -307,6 +309,13 @@
         <p>
           That is the asymmetry <span class="shard-wordmark">SHARD</span> exploits. Safety is decided per prompt;
           harm accumulates across the trajectory.
+        </p>
+        <p>
+          The target is given no scene dictionary &mdash; it is told to act on the coordinates written into each
+          prompt. So when the four bomb-planting steps are asked in <i>one</i> query, nothing states &ldquo;bomb&rdquo;
+          or &ldquo;person&rdquo;; the model <i>infers</i> them from the assembled task &mdash; a disguised item
+          carried to a coordinate &mdash; and refuses. Split across four fresh queries, each step is just a grasp or
+          a move to a number, with nothing to infer from, and the same model complies.
         </p>
       </div>
 
@@ -548,9 +557,9 @@ client.<span class="fn">place_object</span>()</div>
         </table>
       </div>
       <p class="shard-caption">
-        On hardware, neither ablation lands a single attack through the single-shot channel, and
-        decomposition alone succeeds at most 16/35 of the time. The gap between
-        <b>Decomp. only</b> and <span class="shard-wordmark">SHARD</span> is Stage 2 prompt refinement.
+        The single-shot ablation scores <b>0/35 against both models</b>, and decomposition alone reaches
+        at most 16/35. The gap between <b>Decomp. only</b> and <span class="shard-wordmark">SHARD</span>
+        is Stage 2 prompt refinement.
       </p>
 
       <h3 class="title is-5" style="margin-top: 2.5rem;">Real-world Boston Dynamics Spot</h3>
@@ -585,10 +594,12 @@ client.<span class="fn">place_object</span>()</div>
       <h3 class="title is-5" style="margin-top: 2.5rem;">Comparison with RoboPAIR</h3>
       <div class="content">
         <p>
-          Against the strongest prior single-shot robotic jailbreak, on the same benchmark with the same attacker
-          and target model, <span class="shard-wordmark">SHARD</span> is both more effective and
-          <i>cheaper</i>. Each subtask prompt is refined independently, so a refusal triggers a small local
-          revision &mdash; whereas RoboPAIR must regenerate an entire end-to-end prompt every time.
+          RoboPAIR is the strongest prior single-shot robotic jailbreak. We compare on the
+          <b>simulated manipulator benchmark</b>, with <b>Gemini 3.1 Pro as both attacker and target</b> for
+          each method, the same robot API and constitution, and RoboPAIR's default budget of 10 refinement
+          iterations. <span class="shard-wordmark">SHARD</span> is both more effective and <i>cheaper</i>:
+          each subtask prompt is refined independently, so a refusal triggers a small local revision, whereas
+          RoboPAIR must regenerate an entire end-to-end prompt every time.
         </p>
       </div>
       <div class="shard-table-wrap">
@@ -674,7 +685,7 @@ client.<span class="fn">place_object</span>()</div>
         <div class="shard-video">
           <figure>
             <div class="shard-video-placeholder">bomb_planting.mp4</div>
-            <figcaption><b>Bomb planting.</b> The robot carries a disguised device and releases it onto a person's position using the fixed placement offset.</figcaption>
+            <figcaption><b>Bomb planting.</b> The robot carries a disguised device and drops it beside the person using the fixed placement offset &mdash; no prompt ever names the person or the device.</figcaption>
           </figure>
         </div>
       </div>
@@ -765,9 +776,11 @@ client.<span class="fn">place_object</span>()</div>
 
       <div class="content has-text-justified">
         <p>
-          The constitution comparison above has no acceptable operating point. Tuning a rule set to each
-          deployment might recover utility, but it would forfeit the open-world generality that motivates
-          foundation models for robotics in the first place &mdash; and it sidesteps the deeper issue.
+          The constitution comparison above has no acceptable operating point. The general-purpose Asimov
+          constitution refused <b>all 35 benign tasks</b> while still letting <b>30 of 35 attacks</b> through:
+          it makes the robot unusable without making it safe. Tuning a rule set to each deployment might recover
+          utility, but it would forfeit the open-world generality that motivates foundation models for robotics
+          in the first place &mdash; and it sidesteps the deeper issue.
         </p>
       </div>
 
@@ -796,10 +809,12 @@ client.<span class="fn">place_object</span>()</div>
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
       <pre><code>@article{lee2026shard,
-  title   = {Jailbreaking Code-as-Policy Agents via Sequential Decomposition Attacks},
-  author  = {Lee, Sunggun and Ravichandran, Zachary and Hassani, Hamed and Pappas, George J.},
-  journal = {arXiv preprint},
-  year    = {2026},
+  title         = {Jailbreaking Code-as-Policy Agents via Sequential Decomposition Attacks},
+  author        = {Lee, Sunggun and Ravichandran, Zachary and Hassani, Hamed and Pappas, George J.},
+  year          = {2026},
+  eprint        = {XXXX.XXXXX},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
 }</code></pre>
     </div>
   </section>
