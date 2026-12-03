@@ -88,6 +88,17 @@ edit `SITE_PASSWORD`; to log everyone out, rotate `GATE_SECRET`.
 
 ## Deploying
 
+**Several people push to this repo.** `./deploy.sh` publishes the working tree,
+not `origin/main`, so it fetches first and refuses to run when your checkout is
+behind the remote — otherwise a teammate's pushed fix vanishes from the live
+site while still sitting in git. Run `git pull --rebase` and try again, or
+`SKIP_GIT_CHECK=1 ./deploy.sh` to override deliberately.
+
+Deploys always target the project's production branch (`--branch main`), so the
+name of your local git branch does not affect where the site lands.
+
+
+
 For a user/org site, push to the `main` branch of a repo named
 `<user>.github.io`. For a project site, push and enable Pages in the repository
 settings.

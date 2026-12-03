@@ -8,11 +8,39 @@
 #
 #   ./deploy.sh                 -> project "shard-site"
 #   ./deploy.sh my-project      -> project "my-project"
+#   SKIP_GIT_CHECK=1 ./deploy.sh  -> deploy without the git freshness check
+#
+# This script publishes the WORKING TREE, not origin/main. Several people push
+# to this repo, so it refuses to deploy from a checkout that is behind the
+# remote — otherwise a teammate's pushed fix silently disappears from the live
+# site while still being present in git.
 
 set -euo pipefail
 cd "$(dirname "$0")"
 
 PROJECT="${1:-shard-site}"
+
+if [ -z "${SKIP_GIT_CHECK:-}" ] && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+  if git rev-parse --abbrev-ref "@{upstream}" >/dev/null 2>&1; then
+    if git fetch --quiet origin 2>/dev/null; then
+      BEHIND="$(git rev-list --count "HEAD..@{upstream}")"
+      if [ "$BEHIND" -gt 0 ]; then
+        echo "ERROR: $BRANCH is $BEHIND commit(s) behind @{upstream}." >&2
+        echo "Deploying now would publish a stale page and drop this work:" >&2
+        git --no-pager log --oneline --format='  %h %an: %s' "HEAD..@{upstream}" >&2
+        echo >&2
+        echo "Run 'git pull --rebase' first, or SKIP_GIT_CHECK=1 ./deploy.sh to override." >&2
+        exit 1
+      fi
+    else
+      echo "WARNING: could not reach origin; deploying without a freshness check." >&2
+    fi
+  fi
+  if ! git diff --quiet || ! git diff --cached --quiet; then
+    echo "NOTE: deploying uncommitted local changes." >&2
+  fi
+fi
 
 # Headless auth: wrangler login is OAuth (needs a browser + localhost callback),
 # so authenticate with an API token instead. Keep these out of the repo.
