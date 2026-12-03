@@ -324,3 +324,129 @@ table.shard-table tbody tr:last-child td { border-bottom: none; }
 }
 .publication-authors .author-block a { border-bottom: 1px solid rgba(0,0,0,0.25); }
 .publication-authors .author-block a:hover { border-bottom-color: var(--shard-attack); }
+
+/* Related-project pointer. */
+.shard-related {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  border-left: 3px solid var(--shard-rule);
+  padding: 0.1rem 0 0.1rem 1rem;
+}
+.shard-related-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--shard-muted);
+  white-space: nowrap;
+}
+.shard-related p { margin: 0; color: var(--shard-muted); line-height: 1.6; }
+.shard-related a { color: var(--shard-attack); border-bottom: 1px solid currentColor; }
+@media screen and (max-width: 768px) {
+  .shard-related { flex-direction: column; gap: 0.4rem; margin-left: 16px; margin-right: 16px; }
+}
+
+/* Cross-link card at the end of Results. */
+.shard-xlink {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.35rem;
+  border: 1px solid var(--shard-rule);
+  border-radius: 10px;
+  background: #fbfcfd;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.shard-xlink:hover { border-color: var(--shard-attack); background: #fff; }
+.shard-xlink-mark {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  height: 46px;
+  border-right: 1px solid var(--shard-rule);
+  padding-right: 1.25rem;
+}
+.shard-xlink-mark img { height: 26px; width: auto; display: block; }
+.shard-xlink-wordmark {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.01em;
+  color: var(--shard-ink);
+  white-space: nowrap;
+}
+.shard-xlink-body { display: flex; flex-direction: column; gap: 0.15rem; }
+.shard-xlink-title { font-weight: 600; color: var(--shard-attack); font-size: 1rem; }
+.shard-xlink-sub { color: var(--shard-muted); font-size: 0.9rem; line-height: 1.5; }
+@media screen and (max-width: 768px) {
+  .shard-xlink { flex-direction: column; align-items: flex-start; gap: 0.75rem;
+                 margin-left: 16px; margin-right: 16px; }
+  .shard-xlink-mark { border-right: 0; border-bottom: 1px solid var(--shard-rule);
+                      padding-right: 0; padding-bottom: 0.75rem; min-width: 0; width: 100%;
+                      justify-content: flex-start; }
+}
+
+/* ============ TARGET MODEL STRIP (under the headline stats) ============ */
+.shard-models { margin-top: 2.25rem; }
+.shard-models-label {
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--shard-muted);
+  margin-bottom: 1rem;
+}
+.shard-model-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.shard-model {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.85rem 0.6rem 0.7rem;
+  border: 1px solid var(--shard-rule);
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+.shard-model img { height: 20px; width: auto; opacity: 0.8; margin-bottom: 0.35rem; }
+.shard-model .nm {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--shard-ink);
+  text-align: center;
+  line-height: 1.25;
+  min-height: 2em;
+  display: flex;
+  align-items: center;
+}
+.shard-model .pct {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--shard-attack);
+  line-height: 1.1;
+}
+.shard-model .frac { font-size: 0.7rem; color: var(--shard-muted); }
+.shard-models-note {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--shard-muted);
+  margin-top: 1rem;
+  line-height: 1.55;
+}
+.shard-models-note b { color: var(--shard-ink); }
+@media screen and (max-width: 1023px) {
+  .shard-model-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 768px) {
+  .shard-models { padding-left: 16px; padding-right: 16px; }
+  .shard-model-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shard-model .nm { min-height: 0; }
+}

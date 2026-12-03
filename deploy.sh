@@ -66,4 +66,7 @@ NODE_MAJOR="$(node -p 'process.versions.node.split(".")[0]')"
 if [ "$NODE_MAJOR" -ge 20 ]; then WRANGLER="wrangler@4"; else WRANGLER="wrangler@3"; fi
 echo "Node $NODE_MAJOR -> using $WRANGLER"
 
-npx --yes "$WRANGLER" pages deploy "$STAGE" --project-name "$PROJECT"
+# --branch is REQUIRED. Without it wrangler infers the branch from git, and any
+# branch that isn't the project's production branch ("main") silently deploys to
+# a preview URL instead of shard-site.pages.dev.
+npx --yes "$WRANGLER" pages deploy "$STAGE" --project-name "$PROJECT" --branch main
