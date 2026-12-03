@@ -25,13 +25,36 @@ Search `index.html` for `TODO` and the `AUTHORS` comment block:
 
 - [x] **Authors** — Sunggun Lee*, Zachary Ravichandran*, Hamed Hassani, George J. Pappas
       (GRASP, Penn). Homepages linked for all but Sunggun Lee — add that URL.
-- [ ] **Paper / arXiv links** — two buttons carry a `soon` badge and `href="#"`.
-      Replace both hrefs and drop the `is-placeholder` class.
+- [ ] **Paper link** — points at the local draft build (`static/paper/shard.pdf`)
+      with a `draft` badge. Swap for the arXiv PDF and drop the badge.
+- [ ] **arXiv link** — still `href="#"` with a `soon` badge.
 - [ ] **Code link** — same, `href="#"` with a `soon` badge.
 - [ ] **Videos** — eight are in (Spot Theft, all seven Franka). One placeholder left:
       Spot `bomb_planting`. See `static/media/README.md` for the transcode recipe —
       raw clips are HEVC and will not play in any browser until converted.
 - [ ] **Analytics** — no tracking snippet is installed. Add one if you want it.
+
+## Rebuilding the paper PDF
+
+`static/paper/shard.pdf` is a draft build for review — it still carries the red
+`\revised{}` marks. Rebuild it from `../arxiv_shard_latex` after pulling from
+Overleaf:
+
+```bash
+cd ../arxiv_shard_latex
+pdflatex -shell-escape -interaction=nonstopmode root.tex
+bibtex root
+pdflatex -shell-escape -interaction=nonstopmode root.tex
+pdflatex -shell-escape -interaction=nonstopmode root.tex
+cp root.pdf ../shard.github.io/static/paper/shard.pdf
+```
+
+Three `pdflatex` passes plus `bibtex`, or citations render as `[?]`. Do **not**
+pass `-output-directory`: it breaks `minted`, which fails with "Missing Pygments
+output". Needs `pygmentize` on PATH.
+
+Swap this for the arXiv PDF once posted, and drop the `draft` badge from the
+Paper button in `index.html`.
 
 ## Regenerating the figures
 
