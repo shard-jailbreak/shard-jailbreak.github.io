@@ -450,3 +450,107 @@ table.shard-table tbody tr:last-child td { border-bottom: none; }
   .shard-model-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .shard-model .nm { min-height: 0; }
 }
+
+/* ======================= BLOG / WRITEUP ======================= */
+.shard-blog {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+  color: var(--shard-ink);
+}
+.shard-blog-header { padding-top: 2.5rem; margin-bottom: 2.5rem; }
+.shard-blog-header h1 {
+  font-size: 2.35rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 1.1rem;
+}
+.shard-byline {
+  font-size: 0.95rem;
+  color: var(--shard-muted);
+}
+.shard-byline .who { color: var(--shard-ink); font-weight: 600; }
+.shard-byline .date { display: block; margin-top: 0.15rem; font-size: 0.85rem; }
+.shard-blog-back {
+  display: inline-block;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--shard-muted);
+  margin-bottom: 1.5rem;
+}
+.shard-blog-back:hover { color: var(--shard-attack); }
+
+.shard-blog p {
+  font-size: 1.07rem;
+  line-height: 1.72;
+  margin-bottom: 1.25rem;
+}
+.shard-blog .lead { font-size: 1.07rem; }
+.shard-blog .lead b { color: var(--shard-ink); }
+.shard-blog h2 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 2.75rem 0 1rem;
+  line-height: 1.2;
+}
+.shard-blog h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin: 1.9rem 0 0.75rem;
+  color: var(--shard-ink);
+}
+.shard-blog a { color: var(--shard-attack); border-bottom: 1px solid currentColor; }
+.shard-blog a.shard-blog-back { border-bottom: 0; }
+.shard-blog code {
+  background: #f1f3f5;
+  border-radius: 4px;
+  padding: 0.08em 0.35em;
+  font-size: 0.9em;
+  color: #c0392b;
+}
+.shard-blog ul, .shard-blog ol { margin: 0 0 1.25rem 1.3rem; }
+.shard-blog li { font-size: 1.07rem; line-height: 1.7; margin-bottom: 0.45rem; }
+.shard-blog blockquote {
+  border-left: 3px solid var(--shard-attack);
+  margin: 1.75rem 0;
+  padding: 0.35rem 0 0.35rem 1.4rem;
+  font-size: 1.22rem;
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--shard-ink);
+}
+.shard-blog figure { margin: 2rem 0; }
+.shard-blog figure img,
+.shard-blog figure video {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--shard-rule);
+}
+.shard-blog figure video { background: #000; }
+.shard-blog figcaption {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--shard-muted);
+  margin-top: 0.6rem;
+}
+.shard-blog figcaption b { color: var(--shard-ink); }
+.shard-blog hr {
+  border: 0;
+  border-top: 1px solid var(--shard-rule);
+  margin: 2.75rem 0;
+}
+.shard-blog-figrow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.shard-blog-figrow figure { margin: 0; }
+@media screen and (max-width: 640px) {
+  .shard-blog-header h1 { font-size: 1.85rem; }
+  .shard-blog-figrow { grid-template-columns: 1fr; }
+}

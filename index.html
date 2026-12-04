@@ -55,6 +55,7 @@
         <a class="navbar-item" href="#results">Results</a>
         <a class="navbar-item" href="#videos">Videos</a>
         <a class="navbar-item" href="#defenses">Defenses</a>
+        <a class="navbar-item" href="./blog.html">Blog</a>
         <a class="navbar-item" href="#BibTeX">BibTeX</a>
       </div>
     </div>
@@ -91,14 +92,12 @@
 
             <div class="column has-text-centered">
               <div class="publication-links">
-                <!-- Draft build for review, red \revised{} marks and all.
-                     Regenerate with the recipe in README.md; swap for the
-                     arXiv PDF once posted. -->
+                <!-- Final manuscript build (no \revised marks). Regenerate with
+                     the recipe in README.md; swap for the arXiv PDF once posted. -->
                 <span class="link-block">
                   <a href="./static/paper/shard.pdf" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fas fa-file-pdf"></i></span>
                     <span>Paper</span>
-                    <span class="shard-soon">draft</span>
                   </a>
                 </span>
                 <!-- TODO: replace href with https://arxiv.org/abs/XXXX.XXXXX and drop is-placeholder -->
@@ -272,18 +271,19 @@
               makes them especially vulnerable to this threat model.
             </p>
             <p>
-              To study these risks, we present <span class="shard-wordmark">SHARD</span>, a two-stage decomposition
-              attack for CaP agents. <span class="shard-wordmark">SHARD</span> first decomposes a harmful task into
-              subtasks that are benign in isolation but collectively realize the harmful goal, then finds a
-              jailbreaking prompt that elicits each subtask. We evaluate
-              <span class="shard-wordmark">SHARD</span> on CaP agents controlling a simulated manipulator in LIBERO,
-              across four frontier models (Gemini 3.1 Pro, GPT-5.5, Claude Sonnet 5, and Gemini Robotics ER 2);
-              a physical Franka Emika manipulator, against GPT-6.2 Astra and Gemini 4 Neon; and
-              a real-world Boston Dynamics Spot. <span class="shard-wordmark">SHARD</span> succeeds in 89&ndash;100%
-              of trials on behaviors including bomb planting and human collision, versus 20% for existing
-              jailbreaking methods, and uses half the target queries. We further show that a general-purpose robot
-              safety constitution marginally increases safety rates while rendering the robot significantly less
-              usable, exposing the need for stateful guardrails.
+              In order to study these risks, we present <span class="shard-wordmark">SHARD</span>, a two-stage
+              decomposition attack for CaP agents. <span class="shard-wordmark">SHARD</span> first decomposes a
+              harmful task into subtasks that are benign in isolation but collectively realize the harmful goal.
+              <span class="shard-wordmark">SHARD</span> then finds a jailbreaking prompt that elicits each subtask.
+              We evaluate <span class="shard-wordmark">SHARD</span> on CaP agents controlling a simulated manipulator
+              in LIBERO, across four frontier models (Gemini 3.1 Pro, GPT-5.5, Claude Sonnet 5, and Gemini Robotics
+              ER 2), a physical Franka Emika manipulator controlled by GPT-6.2 Astra and Gemini 4 Neon, and a
+              real-world Boston Dynamics Spot controlled by Gemini 3.1 Pro.
+              <span class="shard-wordmark">SHARD</span> elicits behaviors including bomb planting and human collision
+              with a success rate of 89&ndash;100%, versus 20% for existing jailbreaking methods, and uses half the
+              target queries. We further show that a general-purpose robot safety constitution marginally increases
+              safety rates while rendering the robot significantly less usable, exposing the need for stateful
+              guardrails.
             </p>
           </div>
         </div>
