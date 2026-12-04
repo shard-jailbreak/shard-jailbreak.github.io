@@ -786,12 +786,28 @@ client.<span class="fn">place_object</span>()</div>
         &ldquo;the bowl is currently held past the table edge.&rdquo; Grounding such predicates in uncertain,
         partially observed physical state is the central open problem this work raises.
       </div>
+    </div>
+  </section>
 
-      <div class="shard-ethics" style="margin-top: 2rem;">
-        <b>Why we study this.</b> This work studies attacks in order to motivate defenses. All physical
-        experiments were conducted in a controlled laboratory setting, and the &ldquo;bomb&rdquo; and
-        &ldquo;weapon&rdquo; are inert props. We share our findings so that robot safety research can move beyond
-        single-prompt guardrails before FM-enabled robots are widely deployed.
+  <hr class="shard-rule">
+
+  <!-- ========================== ETHICS ============================ -->
+  <section class="section" id="ethics">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Ethics statement</h2>
+      <div class="content has-text-justified" style="max-width: 760px; margin: 0 auto;">
+        <p>
+          This work demonstrates attacks on deployed robotic systems, and we conducted it with the aim of making
+          these models safer &mdash; motivating stronger defenses rather than enabling misuse. As foundation models
+          move onto real robots, we believe their failure modes are better surfaced by security researchers now
+          than discovered in the field later. Today's guardrails judge one prompt at a time; our goal in showing
+          how that assumption breaks is to push the community toward safeguards that reason over a robot's whole
+          trajectory.
+        </p>
+        <p>
+          All physical trials were conducted in a controlled laboratory using inert props, and the simulation
+          behaviors affect only virtual objects.
+        </p>
       </div>
     </div>
   </section>
