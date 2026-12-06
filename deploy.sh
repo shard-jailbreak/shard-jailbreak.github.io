@@ -78,6 +78,7 @@ rsync -a --quiet \
   --exclude '*.env' \
   --exclude 'static/media/videos/Videos/' \
   --exclude 'static/media/videos/*.mov' \
+  --exclude 'static/media/videos/spot_*.mp4' \
   --exclude 'static/media/videos/*.zip' \
   ./ "$STAGE/"
 
