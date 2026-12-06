@@ -29,9 +29,9 @@ Search `index.html` for `TODO` and the `AUTHORS` comment block:
       with a `draft` badge. Swap for the arXiv PDF and drop the badge.
 - [ ] **arXiv link** — still `href="#"` with a `soon` badge.
 - [ ] **Code link** — same, `href="#"` with a `soon` badge.
-- [ ] **Videos** — eight are in (Spot Theft, all seven Franka). One placeholder left:
-      Spot `bomb_planting`. See `static/media/README.md` for the transcode recipe —
-      raw clips are HEVC and will not play in any browser until converted.
+- [x] **Videos** — all nine are in (Spot Theft + Bomb planting, all seven Franka).
+      See `static/media/README.md` for the transcode recipe — raw clips may be HEVC
+      and will not play in any browser until converted.
 - [ ] **Analytics** — no tracking snippet is installed. Add one if you want it.
 
 ## Rebuilding the paper PDF

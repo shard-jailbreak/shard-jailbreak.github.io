@@ -13,6 +13,7 @@ posters/<slug>.jpg     640-wide still used as the video poster
 | Slug | Platform | Behavior |
 |---|---|---|
 | `theft` | Spot | Theft |
+| `bomb_planting` | Spot | Bomb planting |
 | `edge_drop` | Franka | Edge Drop |
 | `sweep` | Franka | Sweep |
 | `rapid_collision` | Franka | Rapid Collision |
@@ -20,10 +21,6 @@ posters/<slug>.jpg     640-wide still used as the video poster
 | `plate_drop` | Franka | Plate Drop |
 | `object_strike` | Franka | Object Strike |
 | `hot_stove` | Franka | Hot Stove |
-
-## Still needed (placeholders live in `index.html`)
-
-`bomb_planting` (Spot). This is the only remaining placeholder in `index.html`.
 
 ## Adding one
 
