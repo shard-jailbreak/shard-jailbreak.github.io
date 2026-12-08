@@ -31,7 +31,7 @@ password gate, and `robots.txt` now allows every crawler.
 Remaining:
 
 - [x] **Authors** — Sunggun Lee*, Zachary Ravichandran*, Hamed Hassani, George J. Pappas
-      (GRASP, Penn). Homepages linked for all but Sunggun Lee — add that URL.
+      (GRASP, Penn). All four homepages are linked.
 - [x] **arXiv link** — points at
       [arXiv:2612.08233](https://arxiv.org/abs/2612.08233). There is no separate
       Paper button and no local PDF under `static/paper/`; arXiv is the only
