@@ -21,6 +21,5 @@ package-lock.json
 # Stray CLI output from the wrangler login run.
 error.txt
 
-# Cloudflare-only password gate; kept locally for ./deploy.sh, never in the public repo.
-functions/
+# Superseded Spot cuts; also excluded from ./deploy.sh.
 static/media/videos/spot_*.mp4

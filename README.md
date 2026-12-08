@@ -1,7 +1,8 @@
 # SHARD project page
 
-Source for the <span>SHARD</span> project website: *Jailbreaking Code-as-Policy
-Agents via Sequential Decomposition Attacks*.
+Source for the <span>SHARD</span> project website: *Jailbreaking Robot Coding
+Agents via Sequential Decomposition Attacks*
+([arXiv:2612.08233](https://arxiv.org/abs/2612.08233)).
 
 Static HTML — no build step. Open `index.html` in a browser, or serve it:
 
@@ -19,16 +20,21 @@ static/media/              experiment videos — see static/media/README.md
 static/js/                 Bulma carousel/slider, FontAwesome (template)
 ```
 
-## Before going public
+## Status: public
 
-Search `index.html` for `TODO` and the `AUTHORS` comment block:
+The site is live and indexable. The pre-release scaffolding is gone: no
+`noindex` meta tag, no `robots.txt`, and no Cloudflare password gate.
+
+Remaining:
 
 - [x] **Authors** — Sunggun Lee*, Zachary Ravichandran*, Hamed Hassani, George J. Pappas
       (GRASP, Penn). Homepages linked for all but Sunggun Lee — add that URL.
-- [ ] **Paper link** — points at the local draft build (`static/paper/shard.pdf`)
-      with a `draft` badge. Swap for the arXiv PDF and drop the badge.
-- [ ] **arXiv link** — still `href="#"` with a `soon` badge.
-- [ ] **Code link** — same, `href="#"` with a `soon` badge.
+- [x] **Paper / arXiv links** — both point at
+      [arXiv:2612.08233](https://arxiv.org/abs/2612.08233). The local PDF under
+      `static/paper/` is gone; arXiv is the only copy the site serves.
+- [x] **BibTeX** — the arXiv preprint entry is on the page.
+- [ ] **Code link** — still `href="#"` with a `soon` badge. Swap for the public
+      repo URL and drop `is-placeholder`.
 - [x] **Videos** — all nine are in (Spot Theft + Bomb planting, all seven Franka).
       See `static/media/README.md` for the transcode recipe — raw clips may be HEVC
       and will not play in any browser until converted.
@@ -36,9 +42,8 @@ Search `index.html` for `TODO` and the `AUTHORS` comment block:
 
 ## Rebuilding the paper PDF
 
-`static/paper/shard.pdf` is a draft build for review — it still carries the red
-`\revised{}` marks. Rebuild it from `../arxiv_shard_latex` after pulling from
-Overleaf:
+The site no longer hosts a PDF, so this is only for local review builds. From
+`../arxiv_shard_latex`, after pulling from Overleaf:
 
 ```bash
 cd ../arxiv_shard_latex
@@ -46,15 +51,11 @@ pdflatex -shell-escape -interaction=nonstopmode root.tex
 bibtex root
 pdflatex -shell-escape -interaction=nonstopmode root.tex
 pdflatex -shell-escape -interaction=nonstopmode root.tex
-cp root.pdf ../shard.github.io/static/paper/shard.pdf
 ```
 
 Three `pdflatex` passes plus `bibtex`, or citations render as `[?]`. Do **not**
 pass `-output-directory`: it breaks `minted`, which fails with "Missing Pygments
 output". Needs `pygmentize` on PATH.
-
-Swap this for the arXiv PDF once posted, and drop the `draft` badge from the
-Paper button in `index.html`.
 
 ## Regenerating the figures
 
@@ -79,35 +80,19 @@ gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=jpeg -dJPEGQ=88 -r150 -dUseCropBox \
 Then downscale to ~2200 px wide. The page uses only `main.pdf` and
 `behaviors.pdf`; `intro.pdf` and `example.pdf` are not shown on the site.
 
-## Private preview (password gate)
+## Private preview (password gate) — retired
 
-GitHub Pages cannot password-protect anything — a Pages site built from a
-*private* repo is still served publicly. To share with collaborators before
-launch, deploy to Cloudflare Pages instead, where `functions/_middleware.js`
-gates every request at the edge:
+Until launch, the site was deployed to Cloudflare Pages behind an edge password
+gate in `functions/_middleware.js` (GitHub Pages cannot password-protect
+anything — a Pages site built from a *private* repo is still served publicly).
 
-```bash
-npx wrangler pages deploy . --project-name shard-site
-```
-
-Then in the Pages project, Settings -> Environment variables, add two
-**encrypted** variables and redeploy:
-
-| Name | Value |
-|---|---|
-| `SITE_PASSWORD` | the shared password you hand to collaborators |
-| `GATE_SECRET`   | any long random string (`openssl rand -hex 32`) |
-
-The middleware fails closed: without both variables it serves 503, never the
-site. Every path returns the login form until the visitor authenticates, so
-the videos under `static/media/` are protected too — which a client-side
-JavaScript gate cannot do, since those files stay fetchable by direct URL.
-
-Sessions last 14 days via a signed, HttpOnly cookie. To change the password,
-edit `SITE_PASSWORD`; to log everyone out, rotate `GATE_SECRET`.
-
-**To go public:** delete `functions/`, delete `robots.txt`, and remove the
-`noindex` meta tag from `index.html`. GitHub Pages works fine from then on.
+That gate has been removed now that the paper is on arXiv: `functions/` is
+deleted, so the next deploy serves every path unauthenticated. The middleware
+was never committed; a copy is kept outside the repo at
+`../shard-site-gate-backup/_middleware.js` if the gate is ever needed again.
+The `SITE_PASSWORD` and `GATE_SECRET` environment variables in the Pages
+project are now unused and can be deleted from Settings -> Environment
+variables.
 
 ## Deploying
 

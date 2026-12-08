@@ -1,3 +1,0 @@
-# PRE-RELEASE: delete this file on public launch.
-User-agent: *
-Disallow: /
