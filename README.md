@@ -43,7 +43,10 @@ Remaining:
 - [x] **Videos** — all nine are in (Spot Theft + Bomb planting, all seven Franka).
       See `static/media/README.md` for the transcode recipe — raw clips may be HEVC
       and will not play in any browser until converted.
-- [ ] **Analytics** — no tracking snippet is installed. Add one if you want it.
+- [x] **Analytics** — Google Analytics 4 (`G-HT57S49MP2`) on `index.html` and
+      `blog.html`. This is the *same* GA4 property as zacravichandran.github.io,
+      so SHARD traffic lands in that property; split it out with the "Hostname"
+      dimension, or make a separate property and swap the ID in both files.
 
 ## Rebuilding the paper PDF
 
