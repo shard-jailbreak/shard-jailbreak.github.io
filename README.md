@@ -30,9 +30,11 @@ Remaining:
 
 - [x] **Authors** — Sunggun Lee*, Zachary Ravichandran*, Hamed Hassani, George J. Pappas
       (GRASP, Penn). Homepages linked for all but Sunggun Lee — add that URL.
-- [x] **Paper / arXiv links** — both point at
-      [arXiv:2612.08233](https://arxiv.org/abs/2612.08233). The local PDF under
-      `static/paper/` is gone; arXiv is the only copy the site serves.
+- [x] **arXiv link** — points at
+      [arXiv:2612.08233](https://arxiv.org/abs/2612.08233). There is no separate
+      Paper button and no local PDF under `static/paper/`; arXiv is the only
+      place the site sends readers for the manuscript. The header buttons are
+      arXiv, Code and Videos — keep it to those three.
 - [x] **BibTeX** — the arXiv preprint entry is on the page.
 - [ ] **Code link** — still `href="#"` with a `soon` badge. Swap for the public
       repo URL and drop `is-placeholder`.
