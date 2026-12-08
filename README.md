@@ -23,7 +23,8 @@ static/js/                 Bulma carousel/slider, FontAwesome (template)
 ## Status: public
 
 The site is live and indexable. The pre-release scaffolding is gone: no
-`noindex` meta tag, no `robots.txt`, and no Cloudflare password gate.
+`noindex` meta tag, no Cloudflare password gate, and `robots.txt` now allows
+every crawler.
 
 Remaining:
 
