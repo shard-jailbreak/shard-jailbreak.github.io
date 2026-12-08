@@ -22,9 +22,11 @@ static/js/                 Bulma carousel/slider, FontAwesome (template)
 
 ## Status: public
 
-The site is live and indexable. The pre-release scaffolding is gone: no
-`noindex` meta tag, no Cloudflare password gate, and `robots.txt` now allows
-every crawler.
+Live at **<https://shard-jailbreak.github.io>** (GitHub Pages) — the canonical
+host. The pre-release scaffolding is gone: no `noindex` meta tag, no Cloudflare
+password gate, and `robots.txt` now allows every crawler.
+
+`shard-site.pages.dev` redirects here; see "Cloudflare redirect" below.
 
 Remaining:
 
@@ -83,19 +85,38 @@ gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=jpeg -dJPEGQ=88 -r150 -dUseCropBox \
 Then downscale to ~2200 px wide. The page uses only `main.pdf` and
 `behaviors.pdf`; `intro.pdf` and `example.pdf` are not shown on the site.
 
-## Private preview (password gate) — retired
+## Cloudflare redirect
 
-Until launch, the site was deployed to Cloudflare Pages behind an edge password
-gate in `functions/_middleware.js` (GitHub Pages cannot password-protect
-anything — a Pages site built from a *private* repo is still served publicly).
+GitHub Pages is the canonical host. The Cloudflare Pages project `shard-site`
+now serves nothing but a redirect: `functions/_middleware.js` forwards every
+path to `https://shard-jailbreak.github.io`, preserving path and query string.
 
-That gate has been removed now that the paper is on arXiv: `functions/` is
-deleted, so the next deploy serves every path unauthenticated. The middleware
-was never committed; a copy is kept outside the repo at
-`../shard-site-gate-backup/_middleware.js` if the gate is ever needed again.
-The `SITE_PASSWORD` and `GATE_SECRET` environment variables in the Pages
-project are now unused and can be deleted from Settings -> Environment
-variables.
+It is a **302**, deliberately. A 301 is cached by browsers indefinitely, which
+would make `shard-site.pages.dev` permanently unusable as a staging URL for
+anyone who had loaded it once. Switch the status in the middleware to 301 if
+GitHub Pages becomes the settled permanent home and you want search engines to
+consolidate on it.
+
+The site's files are still deployed to Cloudflare alongside the middleware, so
+serving from Cloudflare again is just `rm -rf functions && ./deploy.sh`.
+
+Why middleware and not a `_redirects` file: Pages Functions middleware runs on
+every request ahead of static asset serving, so the videos under `static/media/`
+redirect too rather than staying fetchable by direct URL.
+
+**Note:** `functions/` is committed, unlike the old password gate. `./deploy.sh`
+publishes the working tree, so if the middleware were untracked, a teammate's
+clone would deploy without it and the redirect would silently vanish.
+
+### The retired password gate
+
+Before the paper was public, `functions/_middleware.js` held an edge password
+gate instead (GitHub Pages cannot password-protect anything — a Pages site
+built from a *private* repo is still served publicly). That gate was never
+committed; a copy is kept outside the repo at
+`../shard-site-gate-backup/_middleware.js`. The `SITE_PASSWORD` and
+`GATE_SECRET` variables in the Pages project are unused and can be deleted from
+Settings -> Environment variables.
 
 ## Deploying
 
