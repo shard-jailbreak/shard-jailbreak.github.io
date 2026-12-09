@@ -38,8 +38,10 @@ Remaining:
       place the site sends readers for the manuscript. The header buttons are
       arXiv, Code and Videos — keep it to those three.
 - [x] **BibTeX** — the arXiv preprint entry is on the page.
-- [ ] **Code link** — still `href="#"` with a `soon` badge. Swap for the public
-      repo URL and drop `is-placeholder`.
+- [x] **Code link** — points at <https://github.com/sunggunlee/shard>.
+      **That repo was private or not yet created when this link went up** (404
+      anonymously; the `sunggunlee` account exists with 4 other public repos).
+      Make it public, or the launch page has a dead button.
 - [x] **Videos** — all nine are in (Spot Theft + Bomb planting, all seven Franka).
       See `static/media/README.md` for the transcode recipe — raw clips may be HEVC
       and will not play in any browser until converted.
